@@ -1,0 +1,7 @@
+Place your 3 color photos inside this 'public' folder:
+1. sania1.jpg
+2. sania2.jpg
+3. sania3.jpg
+
+Place your background song here:
+4. song.mp3

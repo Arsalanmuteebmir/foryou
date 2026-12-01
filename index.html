@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sania — Written in the Stars</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background Deep Space & Shooting Stars Canvas -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Main Portrait Particle Constellation + Clear Reveal Canvas -->
+  <canvas id="portraitCanvas"></canvas>
+
+  <!-- Background Audio -->
+  <audio id="bgMusic" src="public/song.mp3" loop preload="auto"></audio>
+
+  <!-- Intro / Begin Overlay -->
+  <main id="introOverlay" class="intro-overlay">
+    <div class="glass-card">
+      <div class="eyebrow">A Constellation Dedicated To</div>
+      <h1 class="hero-name">Sania</h1>
+      
+      <div class="meaning-badge">
+        <span class="meaning-title">Meaning:</span> 
+        <span class="meaning-text">Radiant &bull; Brilliant &bull; Splendid &bull; One who brings light</span>
+      </div>
+
+      <div class="qualities-grid">
+        <span class="quality-pill">Effortless Grace</span>
+        <span class="quality-pill">Warmth &amp; Kindness</span>
+        <span class="quality-pill">Magnetic Calm</span>
+        <span class="quality-pill">Genuine Soul</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <p class="story-text">
+        "It's crazy how quickly things can shift. Just a month ago, we were complete strangers crossing paths in the dark. Now, everything has changed—your voice, your presence, and the quiet comfort you bring have slowly become my favorite habit."
+      </p>
+
+      <div class="cta-wrapper">
+        <button id="beginBtn" class="begin-btn" aria-label="Begin Experience">
+          <span class="btn-glow"></span>
+          <span class="btn-ring"></span>
+          <span class="btn-text">Begin</span>
+        </button>
+        <p class="hint-text">Turn up your volume &amp; tap to align the stars</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Floating Controls & Signature after Begin -->
+  <div id="experienceHud" class="hud hidden">
+    <div class="hud-caption">
+      <h2 class="hud-title">Sania</h2>
+      <p id="hudSubtitle" class="hud-subtitle">Gathering the night sky into your likeness...</p>
+      <div id="photoIndicator" class="photo-indicator"></div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="hud-controls">
+        <button id="nextBtn" class="hud-btn" title="Next Memory">
+          Next Star Memory &#10140;
+        </button>
+        <button id="replayBtn" class="hud-btn" title="Scatter and reform current photo">
+          &#10024; Reform Stars
+        </button>
+        <button id="audioToggleBtn" class="hud-btn" title="Mute or Unmute Music">
+          &#127925; Pause Music
+        </button>
+      </div>
+
+      <footer class="signature-footer">
+        With love from <span class="signature-name">Arsalan</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

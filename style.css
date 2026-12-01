@@ -1,0 +1,386 @@
+:root {
+  --bg-deep: #04060e;
+  --bg-nebula: #0c1229;
+  --gold-primary: #f5d076;
+  --gold-soft: rgba(245, 208, 118, 0.35);
+  --star-blue: #9cc4ff;
+  --text-main: #f4f6fc;
+  --text-muted: #b4bed6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, var(--bg-nebula) 0%, var(--bg-deep) 75%, #010205 100%);
+  color: var(--text-main);
+  font-family: 'Montserrat', sans-serif;
+  user-select: none;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#bgCanvas {
+  z-index: 1;
+  pointer-events: none;
+}
+
+#portraitCanvas {
+  z-index: 2;
+}
+
+/* Intro Overlay */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: radial-gradient(circle at center, rgba(4, 6, 14, 0.45) 0%, rgba(2, 3, 8, 0.85) 100%);
+  backdrop-filter: blur(4px);
+  transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.4s ease, transform 1.4s ease;
+}
+
+.intro-overlay.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.glass-card {
+  max-width: 650px;
+  width: 100%;
+  padding: 2.5rem 2.25rem;
+  border-radius: 24px;
+  background: rgba(11, 16, 34, 0.64);
+  border: 1px solid rgba(245, 208, 118, 0.22);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75), inset 0 0 40px rgba(156, 196, 255, 0.05);
+  text-align: center;
+  animation: floatCard 6s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--star-blue);
+  margin-bottom: 0.5rem;
+  opacity: 0.85;
+}
+
+.hero-name {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(3rem, 7vw, 4.6rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  background: linear-gradient(135deg, #ffffff 0%, var(--gold-primary) 50%, #ffe8a3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 22px rgba(245, 208, 118, 0.35));
+  margin-bottom: 0.85rem;
+}
+
+.meaning-badge {
+  display: inline-block;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(245, 208, 118, 0.08);
+  border: 1px solid rgba(245, 208, 118, 0.28);
+  font-size: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.meaning-title {
+  color: var(--gold-primary);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.meaning-text {
+  color: var(--text-main);
+  font-weight: 300;
+}
+
+.qualities-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-bottom: 1.4rem;
+}
+
+.quality-pill {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(156, 196, 255, 0.08);
+  border: 1px solid rgba(156, 196, 255, 0.22);
+  color: #dbe8ff;
+}
+
+.divider {
+  width: 90px;
+  height: 1px;
+  margin: 0 auto 1.3rem;
+  background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+}
+
+.story-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.16rem, 2.5vw, 1.4rem);
+  line-height: 1.62;
+  color: #eef2ff;
+  margin-bottom: 1.9rem;
+  padding: 0 0.5rem;
+}
+
+/* Full Animated Begin Button */
+.cta-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.begin-btn {
+  position: relative;
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  border: none;
+  background: radial-gradient(circle at 35% 35%, rgba(245, 208, 118, 0.28), rgba(14, 22, 48, 0.9));
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  box-shadow: 0 0 35px rgba(245, 208, 118, 0.35), inset 0 0 20px rgba(245, 208, 118, 0.3);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+  animation: pulseBtn 3s infinite ease-in-out;
+}
+
+.begin-btn:hover {
+  transform: scale(1.09);
+  box-shadow: 0 0 55px rgba(245, 208, 118, 0.65), inset 0 0 28px rgba(255, 255, 255, 0.45);
+}
+
+.begin-btn:active {
+  transform: scale(0.96);
+}
+
+.btn-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(245, 208, 118, 0.65);
+  animation: spinOrbit 14s linear infinite;
+  pointer-events: none;
+}
+
+.btn-ring::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 12px #fff, 0 0 20px var(--gold-primary);
+}
+
+.btn-glow {
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  border: 1px solid rgba(156, 196, 255, 0.3);
+  animation: rippleRing 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+.btn-text {
+  font-family: 'Cinzel', serif;
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 0 12px rgba(245, 208, 118, 0.8);
+  z-index: 2;
+}
+
+@keyframes pulseBtn {
+  0%, 100% { box-shadow: 0 0 30px rgba(245, 208, 118, 0.3), inset 0 0 18px rgba(245, 208, 118, 0.25); }
+  50% { box-shadow: 0 0 50px rgba(245, 208, 118, 0.55), inset 0 0 26px rgba(245, 208, 118, 0.45); }
+}
+
+@keyframes spinOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rippleRing {
+  0% { transform: scale(0.92); opacity: 0.85; }
+  100% { transform: scale(1.38); opacity: 0; }
+}
+
+.hint-text {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+/* HUD after Begin */
+.hud {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.35rem 1.5rem 1.15rem;
+  transition: opacity 1.5s ease;
+}
+
+.hud.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hud-caption {
+  text-align: center;
+}
+
+.hud-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.65rem;
+  letter-spacing: 0.25em;
+  color: var(--gold-primary);
+  text-shadow: 0 0 16px rgba(245, 208, 118, 0.45);
+}
+
+.hud-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.12rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+  transition: opacity 0.5s ease;
+}
+
+.photo-indicator {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  transition: all 0.4s ease;
+}
+
+.dot.active {
+  background: var(--gold-primary);
+  box-shadow: 0 0 10px var(--gold-primary);
+  transform: scale(1.25);
+}
+
+.hud-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hud-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  pointer-events: auto;
+}
+
+.hud-btn {
+  padding: 0.52rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 208, 118, 0.35);
+  background: rgba(10, 15, 32, 0.72);
+  backdrop-filter: blur(8px);
+  color: var(--text-main);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.hud-btn:hover {
+  background: rgba(245, 208, 118, 0.18);
+  border-color: var(--gold-primary);
+  transform: translateY(-2px);
+}
+
+/* Signature Footer at Bottom */
+.signature-footer {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  color: rgba(244, 246, 252, 0.85);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+  padding-top: 0.15rem;
+}
+
+.signature-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.75rem;
+  color: var(--gold-primary);
+  margin-left: 0.25rem;
+  text-shadow: 0 0 14px rgba(245, 208, 118, 0.55);
+}
+
+@media (max-width: 600px) {
+  .glass-card {
+    padding: 1.85rem 1.25rem;
+  }
+  .begin-btn {
+    width: 120px;
+    height: 120px;
+  }
+  .hud {
+    padding: 1rem 0.85rem 0.9rem;
+  }
+  .hud-btn {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.74rem;
+  }
+}
